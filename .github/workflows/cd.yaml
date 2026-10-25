@@ -10,17 +10,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  prepare_build_context:
-    name: Prepare build context
+  build-production-php:
+    name: Validate CI, build and publish PHP image
     runs-on: ubuntu-latest
     permissions:
+      checks: read
       contents: read
       packages: write
     steps:
       - name: Checkout repository
+        id: checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Wait for CI success
+        uses: lewagon/wait-on-check-action@v1.9.1
+        timeout-minutes: 32
+        with:
+          ref: ${{ steps.checkout.outputs.commit }}
+          repo-token: ${{ github.token }}
+          check-name: CI success
+          allowed-conclusions: success
+          fail-on-no-checks: true
+          checks-discovery-timeout: 1800
+          wait-interval: 15
 
       - name: Setup PHP and Composer
         uses: shivammathur/setup-php@v2
@@ -45,26 +59,6 @@ jobs:
 
       - name: Build assets
         run: npm run build
-
-      - name: Cache build workspace
-        uses: actions/cache@v4
-        with:
-          path: .
-          key: workspace-${{ github.sha }}-${{ github.run_attempt }}
-
-  build-production-php:
-    name: Build PHP image
-    runs-on: ubuntu-latest
-    needs: [ prepare_build_context ]
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - name: Restore workspace
-        uses: actions/cache@v4
-        with:
-          path: .
-          key: workspace-${{ github.sha }}-${{ github.run_attempt }}
 
       - name: Log in to GitHub Container Registry
         uses: docker/login-action@v3
