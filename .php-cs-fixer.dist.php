@@ -4,6 +4,7 @@ $finder = new PhpCsFixer\Finder()
     ->in([
         __DIR__ . '/src',
         __DIR__ . '/tests',
+        __DIR__ . '/fixtures',
     ])
     ->exclude([
         __DIR__ . '/src/Shared/Command/ImportOlderDataCommand.php',

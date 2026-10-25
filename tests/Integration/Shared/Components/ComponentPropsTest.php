@@ -4,10 +4,10 @@ namespace App\Tests\Integration\Shared\Components;
 
 use App\Domain\Account\Entity\Account;
 use App\Domain\Budget\Entity\Budget;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Tests\Integration\Shared\WebTestCase;
 use DateTimeImmutable;
 use Generator;
@@ -40,9 +40,9 @@ class ComponentPropsTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Livret A'])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Livret A']);
         /** @var Budget $budget */
-        $budget = BudgetFactory::new()->create(['name' => 'Vacances', 'amount' => 60000])->_real();
+        $budget = BudgetFactory::new()->create(['name' => 'Vacances', 'amount' => 60000]);
         EntryFactory::new()->create(['account' => $account, 'amount' => 100000, 'name' => 'Salaire']);
         EntryFactory::new()->create([
             'account'   => $account,

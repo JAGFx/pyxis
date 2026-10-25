@@ -5,9 +5,9 @@ namespace App\Tests\Integration\Domain\Budget\Message\Command\CreateHistoryBudge
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\Budget\Entity\HistoryBudget;
 use App\Domain\Budget\Message\Command\CreateHistoryBudget\CreateHistoryBudgetCommand;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\HistoryBudgetFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\HistoryBudgetFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
@@ -33,7 +33,7 @@ class CreateHistoryBudgetHandlerTest extends KernelTestCase
             'name'    => 'Test Budget',
             'amount'  => 120000,
             'enabled' => true,
-        ])->_real();
+        ]);
 
         $command = new CreateHistoryBudgetCommand(
             budget: $budget,
@@ -55,7 +55,7 @@ class CreateHistoryBudgetHandlerTest extends KernelTestCase
             'name'    => 'Test Budget for Mapping',
             'amount'  => 100000,
             'enabled' => true,
-        ])->_real();
+        ]);
 
         /** @var HistoryBudget $historyBudget */
         $historyBudget = HistoryBudgetFactory::new()->create([
@@ -64,7 +64,7 @@ class CreateHistoryBudgetHandlerTest extends KernelTestCase
             'spent'            => 50000,
             'amount'           => 100000,
             'budget'           => $budget,
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($historyBudget, CreateHistoryBudgetCommand::class);
 

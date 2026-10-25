@@ -4,8 +4,8 @@ namespace App\Tests\Integration\Domain\Account\Message\Query\FindAccountIds;
 
 use App\Domain\Account\Message\Query\FindAccountIds\FindAccountIdsQuery;
 use App\Domain\Account\ValueObject\AccountIds;
+use App\Fixtures\Factory\AccountFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\AccountFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 
 class FindAccountIdsHandlerTest extends KernelTestCase
@@ -62,11 +62,11 @@ class FindAccountIdsHandlerTest extends KernelTestCase
 
         // Verify accounts are ordered by name (as per repository implementation)
         $ids = $result->getIds();
-        $this->assertEquals($account1->_real()->getId(), $ids[0]); // Account Alpha
-        $this->assertEquals($account2->_real()->getId(), $ids[1]); // Account Beta
-        $this->assertEquals($account4->_real()->getId(), $ids[2]); // Account Delta
-        $this->assertEquals($account5->_real()->getId(), $ids[3]); // Account Epsilon
-        $this->assertEquals($account3->_real()->getId(), $ids[4]); // Account Gamma
+        $this->assertEquals($account1->getId(), $ids[0]); // Account Alpha
+        $this->assertEquals($account2->getId(), $ids[1]); // Account Beta
+        $this->assertEquals($account4->getId(), $ids[2]); // Account Delta
+        $this->assertEquals($account5->getId(), $ids[3]); // Account Epsilon
+        $this->assertEquals($account3->getId(), $ids[4]); // Account Gamma
     }
 
     public function testFindAccountIdsWithMaxResultsLimit(): void

@@ -2,12 +2,12 @@
 
 namespace App\Tests\Integration\Shared\Message\Command\GenerateHistoryBudgetsForYear;
 
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
+use App\Fixtures\Factory\HistoryBudgetFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Command\GenerateHistoryBudgetsForYear\GenerateHistoryBudgetsForYearCommand;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
-use App\Tests\Factory\HistoryBudgetFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Generator;
@@ -59,7 +59,7 @@ class GenerateHistoryBudgetsForYearHandlerTest extends KernelTestCase
         self::assertCount(1, $historyBudgets, 'Only the budget with entries should generate a history');
 
         $history = $historyBudgets[0];
-        self::assertEquals($budgetWithEntries->_real(), $history->getBudget());
+        self::assertEquals($budgetWithEntries, $history->getBudget());
         self::assertEquals('Budget with entries', $history->getBudget()->getName());
     }
 
@@ -135,7 +135,7 @@ class GenerateHistoryBudgetsForYearHandlerTest extends KernelTestCase
 
         if ($expectedHistoryCount > 0) {
             $history = $historyBudgets[0];
-            self::assertEquals($budget->_real(), $history->getBudget());
+            self::assertEquals($budget, $history->getBudget());
             self::assertEquals($budgetAmount, $history->getAmount());
         }
     }

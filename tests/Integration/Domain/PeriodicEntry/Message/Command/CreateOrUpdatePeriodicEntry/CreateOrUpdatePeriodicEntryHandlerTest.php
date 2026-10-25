@@ -7,11 +7,11 @@ use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
 use App\Domain\PeriodicEntry\Message\Command\CreateOrUpdatePeriodicEntry\CreateOrUpdatePeriodicEntryCommand;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\PeriodicEntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\PeriodicEntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -41,11 +41,11 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testCreateDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Test Account'])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Test Account']);
         /** @var Budget $budget1 */
-        $budget1 = BudgetFactory::new()->create(['name' => 'Test Budget 1', 'amount' => 120000])->_real();
+        $budget1 = BudgetFactory::new()->create(['name' => 'Test Budget 1', 'amount' => 120000]);
         /** @var Budget $budget2 */
-        $budget2 = BudgetFactory::new()->create(['name' => 'Test Budget 2', 'amount' => 60000])->_real();
+        $budget2 = BudgetFactory::new()->create(['name' => 'Test Budget 2', 'amount' => 60000]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -63,21 +63,21 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testUpdateDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Original Account'])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Original Account']);
 
         /** @var PeriodicEntry $existingPeriodicEntry */
         $existingPeriodicEntry = PeriodicEntryFactory::new()->create([
             'name'    => 'Original Periodic Entry',
             'account' => $account,
             'amount'  => 10000,
-        ])->_real();
+        ]);
 
         /** @var Account $newAccount */
-        $newAccount = AccountFactory::new()->create(['name' => 'Updated Account'])->_real();
+        $newAccount = AccountFactory::new()->create(['name' => 'Updated Account']);
         /** @var Budget $budget1 */
-        $budget1 = BudgetFactory::new()->create(['name' => 'Updated Budget 1', 'amount' => 80000])->_real();
+        $budget1 = BudgetFactory::new()->create(['name' => 'Updated Budget 1', 'amount' => 80000]);
         /** @var Budget $budget2 */
-        $budget2 = BudgetFactory::new()->create(['name' => 'Updated Budget 2', 'amount' => 40000])->_real();
+        $budget2 = BudgetFactory::new()->create(['name' => 'Updated Budget 2', 'amount' => 40000]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $newAccount,
@@ -97,13 +97,13 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testObjectMapperMappingDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Test Account'])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Test Account']);
 
         /** @var PeriodicEntry $periodicEntry */
         $periodicEntry = PeriodicEntryFactory::new()->create([
             'account' => $account,
             'name'    => 'Test Periodic Entry for Mapping',
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($periodicEntry, CreateOrUpdatePeriodicEntryCommand::class);
 
@@ -113,9 +113,9 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testCreateWithAssignmentPersistsAssignment(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -138,11 +138,11 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testCreateWithAssignmentAndBudgetsThrowsValidationException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account]);
         /** @var Budget $budget */
-        $budget = BudgetFactory::new()->create(['amount' => 120000])->_real();
+        $budget = BudgetFactory::new()->create(['amount' => 120000]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -161,9 +161,9 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testCreateWithAssignmentFromAnotherAccountThrowsValidationException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => AccountFactory::new()])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => AccountFactory::new()]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -181,7 +181,7 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
     public function testCreateWithoutAmountNorBudgetsThrowsValidationException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -213,9 +213,9 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
         int $expectedViolations,
     ): void {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'target' => $withTarget ? 200000 : null])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'target' => $withTarget ? 200000 : null]);
 
         $command = new CreateOrUpdatePeriodicEntryCommand(
             account: $account,
@@ -244,7 +244,7 @@ class CreateOrUpdatePeriodicEntryHandlerTest extends KernelTestCase
             'account' => AccountFactory::new(),
             'amount'  => 10000,
             'enabled' => false,
-        ])->_real();
+        ]);
 
         /** @var CreateOrUpdatePeriodicEntryCommand $command */
         $command = $this->objectMapper->map($periodicEntry, CreateOrUpdatePeriodicEntryCommand::class);

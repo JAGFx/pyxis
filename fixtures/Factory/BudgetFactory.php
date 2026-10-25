@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Tests\Factory;
+namespace App\Fixtures\Factory;
 
 use App\Domain\Budget\Entity\Budget;
 use DateTimeImmutable;
-use Zenstruck\Foundry\ModelFactory;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-final class BudgetFactory extends ModelFactory
+/**
+ * @extends PersistentObjectFactory<Budget>
+ */
+final class BudgetFactory extends PersistentObjectFactory
 {
-    protected function getDefaults(): array
+    protected function defaults(): array
     {
         return [
             'amount'    => self::faker()->numberBetween(1, 1000000),
@@ -18,7 +21,7 @@ final class BudgetFactory extends ModelFactory
         ];
     }
 
-    protected static function getClass(): string
+    public static function class(): string
     {
         return Budget::class;
     }

@@ -152,7 +152,7 @@ jobs:
               php-cs-fixer fix --using-cache=no --diff --dry-run -n -q
               ;;
             "phpstan")
-              php vendor/bin/phpstan analyse -n src --no-progress
+              php vendor/bin/phpstan analyse -n src fixtures --no-progress
               ;;
             "rector")
               php bin/console cache:warmup --env=dev
@@ -283,7 +283,10 @@ jobs:
         run: php bin/console d:m:m -n --env=test --no-interaction
 
       - name: Apply fixtures
-        run: php bin/console h:f:l -n --purge-with-truncate --env=test --no-interaction
+        run: php bin/console doctrine:fixtures:load -n --env=test --no-interaction
+
+      - name: Validate database schema
+        run: php bin/console doctrine:schema:validate --env=test
 
       - name: Install Node.js
         run: apk add --update npm

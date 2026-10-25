@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Tests\Factory;
+namespace App\Fixtures\Factory;
 
 use App\Domain\Entry\Entity\Entry;
 use DateTimeImmutable;
-use Zenstruck\Foundry\ModelFactory;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-final class EntryFactory extends ModelFactory
+/**
+ * @extends PersistentObjectFactory<Entry>
+ */
+final class EntryFactory extends PersistentObjectFactory
 {
-    protected function getDefaults(): array
+    protected function defaults(): array
     {
         return [
             'amount'    => self::faker()->numberBetween(-1000000, 1000000),
@@ -18,7 +21,7 @@ final class EntryFactory extends ModelFactory
         ];
     }
 
-    protected static function getClass(): string
+    public static function class(): string
     {
         return Entry::class;
     }

@@ -3,9 +3,9 @@
 {% set value = value | default('') %}
 {% set color = color | default('default') %}
 
-{% set metricOverviewItemCva = cva({
-    'base': '',
-    'variants': {
+{% set metricOverviewItemCva = html_cva(
+    base: '',
+    variants: {
         'color': {
             'primary': 'text-primary',
             'secondary': 'text-secondary',
@@ -13,10 +13,10 @@
             'default': 'text-white',
         },
     },
-    'defaultVariants': {
+    defaultVariant: {
         'color': 'default',
     },
-}) %}
+) %}
 
 <div class="{{ ('flex flex-col flex-auto w-full' ~ ' ' ~ attributes.render('class')) | tailwind_merge }}" {{ attributes.without('class', 'title', 'icon', 'value', 'color') }}>
     <small class="text-muted">{{ title }}</small>

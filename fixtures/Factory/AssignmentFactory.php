@@ -1,18 +1,21 @@
 <?php
 
-namespace App\Tests\Factory;
+namespace App\Fixtures\Factory;
 
 use App\Domain\Assignment\Entity\Assignment;
-use Zenstruck\Foundry\ModelFactory;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-class AssignmentFactory extends ModelFactory
+/**
+ * @extends PersistentObjectFactory<Assignment>
+ */
+class AssignmentFactory extends PersistentObjectFactory
 {
-    protected static function getClass(): string
+    public static function class(): string
     {
         return Assignment::class;
     }
 
-    protected function getDefaults(): array
+    protected function defaults(): array
     {
         return [
             'name'    => self::faker()->words(3, true),

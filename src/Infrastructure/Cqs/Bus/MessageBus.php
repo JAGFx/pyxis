@@ -5,6 +5,7 @@ namespace App\Infrastructure\Cqs\Bus;
 use App\Infrastructure\Cqs\Validation\ValidationGroupEnum;
 use App\Shared\Cqs\Message\Command\CommandInterface;
 use App\Shared\Cqs\Message\Query\QueryInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Messenger\Envelope;
@@ -18,7 +19,9 @@ use Throwable;
 readonly class MessageBus
 {
     public function __construct(
+        #[Autowire(service: 'command.bus')]
         private MessageBusInterface $commandBus,
+        #[Autowire(service: 'query.bus')]
         private MessageBusInterface $queryBus,
     ) {
     }

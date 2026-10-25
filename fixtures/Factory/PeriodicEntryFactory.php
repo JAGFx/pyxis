@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Tests\Factory;
+namespace App\Fixtures\Factory;
 
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
 use DateTimeImmutable;
-use Zenstruck\Foundry\ModelFactory;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-final class PeriodicEntryFactory extends ModelFactory
+/**
+ * @extends PersistentObjectFactory<PeriodicEntry>
+ */
+final class PeriodicEntryFactory extends PersistentObjectFactory
 {
-    protected function getDefaults(): array
+    protected function defaults(): array
     {
         return [
             'amount'        => self::faker()->numberBetween(1, 1000000),
@@ -19,7 +22,7 @@ final class PeriodicEntryFactory extends ModelFactory
         ];
     }
 
-    protected static function getClass(): string
+    public static function class(): string
     {
         return PeriodicEntry::class;
     }

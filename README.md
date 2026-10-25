@@ -13,7 +13,7 @@
     <img src="https://img.shields.io/badge/php-%5E8.4-blue?logo=php" alt="PHP Version">
   </a>
   <a href="https://symfony.com">
-    <img src="https://img.shields.io/badge/symfony-7.3-000000.svg?logo=symfony" alt="Symfony">
+    <img src="https://img.shields.io/badge/symfony-8.1-000000.svg?logo=symfony" alt="Symfony">
   </a>
   <a href="https://github.com/JAGFx/pyxis/commits">
     <img src="https://img.shields.io/github/last-commit/JAGFx/pyxis" alt="Last Commit">
@@ -50,6 +50,14 @@ Nevertheless, AI is a powerful tool, not a replacement for critical thinking. I 
 - 🔍 **Code Quality Assurance** - Comprehensive linting with PHPStan, Rector and StyleLint
 - 🧪 **Testing Suite** - Unit and functional tests with PHPUnit
 - 🚀 **Automated CI/CD Pipeline** - GitHub Actions for continuous integration and deployment
+
+## Development fixtures
+
+Development fixtures are PHP scenarios in `fixtures/Story/DevelopmentStory.php`, built with the same Foundry factories as the tests (`fixtures/Factory`). Load them with `make fixture`, or `bin/php bin/console doctrine:fixtures:load`. Loading fixtures purges the target database.
+
+The scenarios include cash flows across two accounts, opposite cash flows, entries with equal timestamps, an envelope reaching its savings target, and a failing periodic entry. Amounts are reproducible and stored in cents; scenario dates follow the current year.
+
+See [the Symfony 8.1 migration notes](docs/symfony-8.1-upgrade.md) for dependency and deployment changes.
 
 ## ✨ Key Features
 

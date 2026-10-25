@@ -47,7 +47,7 @@ class PeriodicEntry implements IntIdentifierInterface
     #[ORM\ManyToMany(targetEntity: Budget::class, inversedBy: 'periodicEntries', fetch: 'EXTRA_LAZY')]
     private Collection $budgets;
 
-    #[ManyToOne(inversedBy: 'entries')]
+    #[ManyToOne]
     #[JoinColumn(nullable: false)]
     private ?Account $account = null;
 

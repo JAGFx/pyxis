@@ -6,11 +6,11 @@ use App\Domain\Account\Entity\Account;
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\Entry\Entity\EntryFlagEnum;
 use App\Domain\Entry\Message\Query\GetEntryBalance\GetEntryBalanceQuery;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Command\Transfer\TransferCommand;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 
 class TransferHandlerTest extends KernelTestCase
@@ -36,7 +36,7 @@ class TransferHandlerTest extends KernelTestCase
         $budgetTarget = BudgetFactory::findOrCreate([
             'name'   => self::BUDGET_TARGET_NAME,
             'amount' => 0,
-        ])->_real();
+        ]);
 
         $initialBalance = $this->messageBus->dispatch(new GetEntryBalanceQuery());
         $this->transfer(null, $budgetTarget);
@@ -54,13 +54,13 @@ class TransferHandlerTest extends KernelTestCase
         $budgetSource = BudgetFactory::findOrCreate([
             'name'   => self::BUDGET_SOURCE_NAME,
             'amount' => 0,
-        ])->_real();
+        ]);
 
         /** @var Budget $budgetTarget */
         $budgetTarget = BudgetFactory::findOrCreate([
             'name'   => self::BUDGET_TARGET_NAME,
             'amount' => 0,
-        ])->_real();
+        ]);
 
         $initialBalance = $this->messageBus->dispatch(new GetEntryBalanceQuery());
         $this->transfer($budgetSource, $budgetTarget);
@@ -76,7 +76,7 @@ class TransferHandlerTest extends KernelTestCase
         $budgetSource = BudgetFactory::findOrCreate([
             'name'   => self::BUDGET_SOURCE_NAME,
             'amount' => 0,
-        ])->_real();
+        ]);
 
         $initialBalance = $this->messageBus->dispatch(new GetEntryBalanceQuery());
         $this->transfer($budgetSource, null);
@@ -91,7 +91,7 @@ class TransferHandlerTest extends KernelTestCase
     private function transfer(?Budget $budgetSource, ?Budget $budgetTarget): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         $transfer = new TransferCommand()
             ->setAccount($account)

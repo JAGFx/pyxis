@@ -1,15 +1,15 @@
-{% set iconCva = cva({
-    'base': 'w-12 h-12 rounded-full p-2 flex justify-center items-center',
-    'variants': {
+{% set iconCva = html_cva(
+    base: 'w-12 h-12 rounded-full p-2 flex justify-center items-center',
+    variants: {
         'color': {
             'primary': 'bg-gradient-primary text-white',
             'secondary': 'bg-gradient-secondary text-white',
         },
     },
-    'defaultVariants': {
+    defaultVariant: {
         'color': 'primary',
     },
-}) %}
+) %}
 
 {% set color = color | default('primary') %}
 

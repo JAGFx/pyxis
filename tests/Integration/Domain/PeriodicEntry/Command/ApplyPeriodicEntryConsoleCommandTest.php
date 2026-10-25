@@ -6,11 +6,11 @@ use App\Domain\Account\Entity\Account;
 use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
-use App\Tests\Factory\PeriodicEntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
+use App\Fixtures\Factory\PeriodicEntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -174,12 +174,12 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
     ): void {
         // Arrange - Create an account and a budget
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Budget $budget */
         $budget = BudgetFactory::new()->create([
             'amount'  => 120000,
             'enabled' => true,
-        ])->_real();
+        ]);
 
         // Create periodic entries based on the scenario
         foreach ($entryDates as $index => $dateModifier) {
@@ -190,7 +190,7 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
                 'executionDate' => $executionDate,
                 'account'       => $account,
                 'amount'        => null, // Forecast type entry
-            ])->_real();
+            ]);
             $periodicEntry->addBudget($budget);
 
             $this->entityManager->persist($periodicEntry);
@@ -220,12 +220,12 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
     public function testSpentPeriodicEntryUpdatesAssignmentOncePerMonth(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
         $assignment = AssignmentFactory::new()->create([
             'account' => $account,
             'amount'  => 100000,
-        ])->_real();
+        ]);
 
         /** @var PeriodicEntry $periodicEntry */
         $periodicEntry = PeriodicEntryFactory::new()->create([
@@ -233,7 +233,7 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
             'executionDate' => new DateTimeImmutable('2025-10-05'),
             'account'       => $account,
             'amount'        => 10000,
-        ])->_real();
+        ]);
         $periodicEntry->setAssignment($assignment);
         $this->entityManager->flush();
 
@@ -254,12 +254,12 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
     public function testFailingPeriodicEntryDoesNotBreakProcess(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Assignment $assignment */
         $assignment = AssignmentFactory::new()->create([
             'account' => $account,
             'amount'  => -100000,
-        ])->_real();
+        ]);
 
         // Rejected by HasEnoughAmountAssignment: the assignment stays negative after the entry
         /** @var PeriodicEntry $failingPeriodicEntry */
@@ -268,7 +268,7 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
             'executionDate' => new DateTimeImmutable('2025-10-05'),
             'account'       => $account,
             'amount'        => 10000,
-        ])->_real();
+        ]);
         $failingPeriodicEntry->setAssignment($assignment);
 
         /** @var PeriodicEntry $periodicEntry */
@@ -277,7 +277,7 @@ class ApplyPeriodicEntryConsoleCommandTest extends KernelTestCase
             'executionDate' => new DateTimeImmutable('2025-10-05'),
             'account'       => $account,
             'amount'        => 5000,
-        ])->_real();
+        ]);
         $this->entityManager->flush();
 
         $exitCode = $this->commandTester->execute(['--target-date' => '2025-10-05 02:00:00']);

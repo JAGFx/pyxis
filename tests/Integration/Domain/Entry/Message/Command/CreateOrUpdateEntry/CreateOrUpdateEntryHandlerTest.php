@@ -8,11 +8,11 @@ use App\Domain\Budget\Entity\Budget;
 use App\Domain\Entry\Entity\Entry;
 use App\Domain\Entry\Message\Command\CreateOrUpdateEntry\CreateOrUpdateEntryCommand;
 use App\Domain\Entry\Message\Command\RemoveEntry\RemoveEntryCommand;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Messenger\Exception\ValidationFailedException;
@@ -38,10 +38,10 @@ class CreateOrUpdateEntryHandlerTest extends KernelTestCase
     public function testCreateDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         /** @var Budget $budget */
-        $budget = BudgetFactory::new()->create()->_real();
+        $budget = BudgetFactory::new()->create();
 
         $command = new CreateOrUpdateEntryCommand();
         $command->setName('Test Entry');
@@ -57,16 +57,16 @@ class CreateOrUpdateEntryHandlerTest extends KernelTestCase
     public function testUpdateDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         /** @var Entry $existingEntry */
         $existingEntry = EntryFactory::new()->create([
             'account' => $account,
             'name'    => 'Original Entry',
-        ])->_real();
+        ]);
 
         /** @var Budget $budget */
-        $budget = BudgetFactory::new()->create()->_real();
+        $budget = BudgetFactory::new()->create();
 
         $command = new CreateOrUpdateEntryCommand();
         $command->setName('Updated Entry');
@@ -83,13 +83,13 @@ class CreateOrUpdateEntryHandlerTest extends KernelTestCase
     public function testObjectMapperMappingDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         /** @var Entry $entry */
         $entry = EntryFactory::new()->create([
             'account' => $account,
             'name'    => 'Test Entry for Mapping',
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($entry, CreateOrUpdateEntryCommand::class);
 
@@ -153,7 +153,7 @@ class CreateOrUpdateEntryHandlerTest extends KernelTestCase
     {
         $assignment = $this->createAssignmentWithAmount(100000);
         /** @var Budget $budget */
-        $budget = BudgetFactory::new()->create()->_real();
+        $budget = BudgetFactory::new()->create();
 
         $command = new CreateOrUpdateEntryCommand(
             account: $assignment->getAccount(),
@@ -175,10 +175,10 @@ class CreateOrUpdateEntryHandlerTest extends KernelTestCase
     private function createAssignmentWithAmount(int $amount): Assignment
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => $amount])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => $amount]);
 
         return $assignment;
     }

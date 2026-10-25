@@ -4,8 +4,8 @@ namespace App\Tests\Integration\Domain\Account\Message\Command\CreateOrUpdateAcc
 
 use App\Domain\Account\Entity\Account;
 use App\Domain\Account\Message\Command\CreateOrUpdateAccount\CreateOrUpdateAccountCommand;
+use App\Fixtures\Factory\AccountFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\AccountFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 
@@ -39,7 +39,7 @@ class CreateOrUpdateAccountHandlerTest extends KernelTestCase
         /** @var Account $existingAccount */
         $existingAccount = AccountFactory::new()->create([
             'name' => 'Original Account',
-        ])->_real();
+        ]);
 
         $command = new CreateOrUpdateAccountCommand();
         $command->setName('Updated Account');
@@ -55,7 +55,7 @@ class CreateOrUpdateAccountHandlerTest extends KernelTestCase
         /** @var Account $account */
         $account = AccountFactory::new()->create([
             'name' => 'Test Account for Mapping',
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($account, CreateOrUpdateAccountCommand::class);
 

@@ -27,7 +27,7 @@ class Account implements IntIdentifierInterface
     /**
      * @var Collection<int, Entry>
      */
-    #[ORM\OneToMany(mappedBy: 'account', targetEntity: Entry::class, fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Entry::class, mappedBy: 'account', fetch: 'EXTRA_LAZY')]
     private Collection $entries;
 
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]
@@ -36,7 +36,7 @@ class Account implements IntIdentifierInterface
     /**
      * @var Collection<int, Assignment>
      */
-    #[ORM\OneToMany(mappedBy: 'account', targetEntity: Assignment::class, fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Assignment::class, mappedBy: 'account', fetch: 'EXTRA_LAZY')]
     private Collection $assignments;
 
     public function __construct()

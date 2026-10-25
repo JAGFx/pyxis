@@ -6,10 +6,10 @@ use App\Domain\Account\Entity\Account;
 use App\Domain\Budget\Message\Query\FindBudgetVO\FindBudgetVOQuery;
 use App\Domain\Budget\Repository\BudgetRepository;
 use App\Domain\Budget\ValueObject\BudgetValueObject;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Shared\Utils\YearRange;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Exception;
@@ -44,8 +44,7 @@ class BudgetRepositoryTest extends KernelTestCase
 
         /** @var Account $account */
         $account = AccountFactory::new()
-            ->createOne()
-            ->_real();
+            ->createOne();
 
         EntryFactory::createMany(3, [
             'createdAt' => DateTimeImmutable::createFromMutable(faker()->dateTimeBetween('-1 year -1 month', '-1 year')),

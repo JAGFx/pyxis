@@ -6,13 +6,16 @@ namespace App\Infrastructure\Logging;
 
 use App\Infrastructure\Cqs\Stamp\CorrelationStamp;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Messenger\Envelope;
 use Throwable;
 
 final readonly class ActionLogger
 {
     public function __construct(
+        #[Target('audit')]
         private LoggerInterface $auditLogger,
+        #[Target('performance')]
         private LoggerInterface $performanceLogger,
     ) {
     }

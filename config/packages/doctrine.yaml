@@ -11,13 +11,10 @@ doctrine:
         mapping_types:
           enum: string
         profiling_collect_backtrace: '%kernel.debug%'
-        use_savepoints: true
-        server_version: '8.0'
+        server_version: '8.0.0'
     default_connection: default
 
   orm:
-    auto_generate_proxy_classes: true
-    enable_lazy_ghost_objects: true
     default_entity_manager: default
     entity_managers:
       default:
@@ -26,30 +23,30 @@ doctrine:
         auto_mapping: true
         mappings:
           Budget:
+            type: attribute
             is_bundle: false
             dir: '%kernel.project_dir%/src/Domain/Budget/Entity'
             prefix: 'App\Domain\Budget\Entity'
-            alias: Budget
           Entry:
+            type: attribute
             is_bundle: false
             dir: '%kernel.project_dir%/src/Domain/Entry/Entity'
             prefix: 'App\Domain\Entry\Entity'
-            alias: Entry
           PeriodicEntry:
+            type: attribute
             is_bundle: false
             dir: '%kernel.project_dir%/src/Domain/PeriodicEntry/Entity'
-            prefix: 'App\Domain\PeriodicEntry\Entity\PeriodicEntry'
-            alias: PeriodicEntry
+            prefix: 'App\Domain\PeriodicEntry\Entity'
           Account:
+            type: attribute
             is_bundle: false
-            dir: '%kernel.project_dir%/src/Domain/Account'
+            dir: '%kernel.project_dir%/src/Domain/Account/Entity'
             prefix: 'App\Domain\Account\Entity'
-            alias: Account
           Assignment:
+            type: attribute
             is_bundle: false
-            dir: '%kernel.project_dir%/src/Domain/Assignment'
+            dir: '%kernel.project_dir%/src/Domain/Assignment/Entity'
             prefix: 'App\Domain\Assignment\Entity'
-            alias: Assignment
         dql:
           string_functions:
             ifnull: DoctrineExtensions\Query\Mysql\IfNull
@@ -85,7 +82,6 @@ when@test:
 when@prod:
   doctrine:
     orm:
-      auto_generate_proxy_classes: false
       query_cache_driver:
         type: pool
         pool: doctrine.system_cache_pool

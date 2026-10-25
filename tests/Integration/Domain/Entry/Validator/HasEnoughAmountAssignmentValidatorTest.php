@@ -7,9 +7,9 @@ use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\Entry\Message\Command\CreateOrUpdateEntry\CreateOrUpdateEntryCommand;
 use App\Domain\Entry\Validator\HasEnoughAmountAssignment;
 use App\Domain\Entry\Validator\HasEnoughAmountAssignmentValidator;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
 use App\Infrastructure\Doctrine\Service\EntityFinder;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
 use Generator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\Validator\Test\ConstraintValidatorTestCase;
@@ -95,8 +95,7 @@ class HasEnoughAmountAssignmentValidatorTest extends ConstraintValidatorTestCase
         /** @var Account $account */
         $account = AccountFactory::new()
             ->withoutPersisting()
-            ->create()
-            ->_real();
+            ->create();
 
         /** @var Assignment $assignment */
         $assignment = AssignmentFactory::new()
@@ -104,8 +103,7 @@ class HasEnoughAmountAssignmentValidatorTest extends ConstraintValidatorTestCase
             ->create([
                 'amount'  => $assignmentAmount,
                 'account' => $account,
-            ])
-            ->_real();
+            ]);
 
         return new CreateOrUpdateEntryCommand(
             account: $account,

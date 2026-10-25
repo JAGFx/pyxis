@@ -5,9 +5,9 @@ namespace App\Tests\Integration\Domain\PeriodicEntry\Controller\Back;
 use App\Domain\Account\Entity\Account;
 use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\PeriodicEntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\PeriodicEntryFactory;
 use App\Tests\Integration\Shared\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\HttpFoundation\Request;
@@ -21,9 +21,9 @@ class PeriodicEntryControllerTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Account $firstAccount */
-        $firstAccount = AccountFactory::new()->create(['name' => 'Alpha', 'enabled' => true])->_real();
+        $firstAccount = AccountFactory::new()->create(['name' => 'Alpha', 'enabled' => true]);
         /** @var Account $secondAccount */
-        $secondAccount = AccountFactory::new()->create(['name' => 'Beta', 'enabled' => true])->_real();
+        $secondAccount = AccountFactory::new()->create(['name' => 'Beta', 'enabled' => true]);
         AssignmentFactory::new()->create(['account' => $firstAccount, 'name' => 'Alpha assignment']);
         AssignmentFactory::new()->create(['account' => $secondAccount, 'name' => 'Beta assignment']);
 
@@ -69,17 +69,17 @@ class PeriodicEntryControllerTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Alpha', 'enabled' => true])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Alpha', 'enabled' => true]);
         AssignmentFactory::new()->create(['account' => $account, 'name' => 'Other assignment']);
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'name' => 'Current assignment'])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'name' => 'Current assignment']);
 
         /** @var PeriodicEntry $periodicEntry */
         $periodicEntry = PeriodicEntryFactory::new()->create([
             'account'    => $account,
             'amount'     => 2000,
             'assignment' => $assignment,
-        ])->_real();
+        ]);
 
         $crawler = $client->request(Request::METHOD_GET, sprintf('/periodic_entries/%d/update', $periodicEntry->getId()));
 

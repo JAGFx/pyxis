@@ -6,13 +6,13 @@ use App\Domain\Entry\Entity\Entry;
 use App\Domain\Entry\Entity\EntryFlagEnum;
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
 use App\Domain\PeriodicEntry\Exception\PeriodicEntrySplitBudgetException;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
+use App\Fixtures\Factory\PeriodicEntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Command\AddSplitForBudgets\AddSplitForBudgetsCommand;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
-use App\Tests\Factory\PeriodicEntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Generator;
@@ -42,7 +42,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'executionDate'     => new DateTimeImmutable(), // Today
             'lastExecutionDate' => null, // Never executed
             'budgets'           => [], // No budget = SPENT type
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 
@@ -54,7 +54,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
         $entry = $createdEntries[0];
         self::assertEquals(250000, $entry->getAmount());
         self::assertEquals('Monthly salary', $entry->getName());
-        self::assertEquals($account->_real(), $entry->getAccount());
+        self::assertEquals($account, $entry->getAccount());
         self::assertEquals([EntryFlagEnum::PERIODIC_ENTRY], $entry->getFlags());
         self::assertNull($entry->getBudget(), 'SPENT type entry must not have a budget');
 
@@ -96,7 +96,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'executionDate'     => new DateTimeImmutable(), // Today
             'lastExecutionDate' => null, // Never executed
             'budgets'           => [$budget1, $budget2, $budget3],
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 
@@ -115,7 +115,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
         foreach ($createdEntries as $entry) {
             self::assertArrayHasKey($entry->getName(), $expectedAmounts);
             self::assertEquals($expectedAmounts[$entry->getName()], $entry->getAmount());
-            self::assertEquals($account->_real(), $entry->getAccount());
+            self::assertEquals($account, $entry->getAccount());
             self::assertEquals([EntryFlagEnum::PERIODIC_ENTRY], $entry->getFlags());
             self::assertNotNull($entry->getBudget(), 'FORECAST type entry must have a budget');
         }
@@ -164,7 +164,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'executionDate'     => new DateTimeImmutable(),
             'lastExecutionDate' => null,
             'budgets'           => [$activeBudget1, $activeBudget2, $inactiveBudget, $zeroBudget],
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 
@@ -205,7 +205,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'executionDate'     => new DateTimeImmutable(),
             'lastExecutionDate' => null,
             'budgets'           => [$budget],
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 
@@ -233,9 +233,8 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
         bool $expectedEnabled,
     ): void {
         $account    = AccountFactory::new()->create(['name' => 'Envelope account']);
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 0, 'target' => 200000])->_real();
-        $deposit    = EntryFactory::new()->create(['account' => $account, 'amount' => 30000, 'assignment' => $assignment])->_real();
-        $assignment->getEntries()->add($deposit);
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 0, 'target' => 200000]);
+        EntryFactory::new()->create(['account' => $account, 'amount' => 30000, 'assignment' => $assignment]);
 
         /** @var PeriodicEntry $periodicEntry */
         $periodicEntry = PeriodicEntryFactory::new()->create([
@@ -246,7 +245,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'lastExecutionDate'        => null,
             'assignment'               => $assignment,
             'disableWhenTargetReached' => $disableWhenTargetReached,
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 
@@ -266,7 +265,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'executionDate'     => new DateTimeImmutable(),
             'lastExecutionDate' => null,
             'enabled'           => false,
-        ])->_real();
+        ]);
 
         try {
             $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
@@ -282,7 +281,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
     public function testPeriodicEntryIsNotAppliedWhenTheTargetIsAlreadyReached(): void
     {
         $account    = AccountFactory::new()->create(['name' => 'Envelope account']);
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 200000, 'target' => 200000])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 200000, 'target' => 200000]);
 
         /** @var PeriodicEntry $periodicEntry */
         $periodicEntry = PeriodicEntryFactory::new()->create([
@@ -293,7 +292,7 @@ class AddSplitForBudgetsHandlerTest extends KernelTestCase
             'lastExecutionDate'        => null,
             'assignment'               => $assignment,
             'disableWhenTargetReached' => true,
-        ])->_real();
+        ]);
 
         $this->messageBus->dispatch(new AddSplitForBudgetsCommand($periodicEntry->getId()));
 

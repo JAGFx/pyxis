@@ -3,7 +3,7 @@
 namespace App\Tests\Integration\Domain\Budget\Repository;
 
 use App\Domain\Budget\Repository\HistoryBudgetRepository;
-use App\Tests\Factory\HistoryBudgetFactory;
+use App\Fixtures\Factory\HistoryBudgetFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTime;
 

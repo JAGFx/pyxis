@@ -1,19 +1,19 @@
-{% set buttonCva = cva({
-    'base': 'space-x-2 flex items-center',
-    'variants': {
+{% set buttonCva = html_cva(
+    base: 'space-x-2 flex items-center',
+    variants: {
         'dir': {
             'left': '',
             'right': 'justify-end',
         },
     },
-    'defaultVariants': {
+    defaultVariant: {
         'dir': 'left',
     },
-}) %}
+) %}
 
-{% set iconCva = cva({
-    'base': 'w-8 h-8 rounded-full p-2 flex justify-center items-center',
-    'variants': {
+{% set iconCva = html_cva(
+    base: 'w-8 h-8 rounded-full p-2 flex justify-center items-center',
+    variants: {
         'color': {
             'primary': 'bg-gradient-primary text-white',
             'acrylic': 'bg-acrylic text-white',
@@ -25,11 +25,11 @@
             'lg': 'w-10 h-10',
         },
     },
-    'defaultVariants': {
+    defaultVariant: {
         'color': 'primary',
         'size': 'default',
     },
-}) %}
+) %}
 
 {% set node = node | default('button') %}
 

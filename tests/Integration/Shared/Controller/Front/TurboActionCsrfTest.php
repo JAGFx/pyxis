@@ -7,11 +7,11 @@ use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\Entry\Entity\Entry;
 use App\Domain\PeriodicEntry\Entity\PeriodicEntry;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
-use App\Tests\Factory\PeriodicEntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
+use App\Fixtures\Factory\PeriodicEntryFactory;
 use App\Tests\Integration\Shared\WebTestCase;
 use Doctrine\ORM\EntityManagerInterface;
 use Generator;
@@ -103,14 +103,14 @@ class TurboActionCsrfTest extends WebTestCase
     private function createSubject(string $subject): int
     {
         /** @var Account $account */
-        $account = AccountFactory::createOne()->_real();
+        $account = AccountFactory::createOne();
 
         $entity = match ($subject) {
-            'entry'          => EntryFactory::createOne(['account' => $account])->_real(),
-            'assignment'     => AssignmentFactory::createOne(['account' => $account])->_real(),
-            'periodic_entry' => PeriodicEntryFactory::createOne(['account' => $account])->_real(),
+            'entry'          => EntryFactory::createOne(['account' => $account]),
+            'assignment'     => AssignmentFactory::createOne(['account' => $account]),
+            'periodic_entry' => PeriodicEntryFactory::createOne(['account' => $account]),
             'account'        => $account,
-            'budget'         => BudgetFactory::createOne()->_real(),
+            'budget'         => BudgetFactory::createOne(),
         };
 
         return (int) $entity->getId();

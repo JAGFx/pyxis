@@ -4,8 +4,8 @@ namespace App\Tests\Integration\Domain\Budget\Message\Command\CreateOrUpdateBudg
 
 use App\Domain\Budget\Entity\Budget;
 use App\Domain\Budget\Message\Command\CreateOrUpdateBudget\CreateOrUpdateBudgetCommand;
+use App\Fixtures\Factory\BudgetFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\BudgetFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use Symfony\Component\ObjectMapper\ObjectMapperInterface;
 
@@ -43,7 +43,7 @@ class CreateOrUpdateBudgetHandlerTest extends KernelTestCase
             'name'    => 'Original Budget',
             'amount'  => 80000,
             'enabled' => true,
-        ])->_real();
+        ]);
 
         $command = new CreateOrUpdateBudgetCommand(
             name: 'Updated Complete Budget',
@@ -64,7 +64,7 @@ class CreateOrUpdateBudgetHandlerTest extends KernelTestCase
             'name'    => 'Test Budget for Mapping',
             'amount'  => 100000,
             'enabled' => true,
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($budget, CreateOrUpdateBudgetCommand::class);
 

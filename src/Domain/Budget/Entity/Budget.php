@@ -43,7 +43,7 @@ class Budget implements IntIdentifierInterface
     /**
      * @var Collection<int, Entry>
      */
-    #[ORM\OneToMany(mappedBy: 'budget', targetEntity: Entry::class, cascade: ['persist', 'remove'])]
+    #[ORM\OneToMany(targetEntity: Entry::class, mappedBy: 'budget', cascade: ['persist', 'remove'])]
     private Collection $entries;
 
     #[ORM\Column(type: Types::BOOLEAN, options: ['default' => true])]

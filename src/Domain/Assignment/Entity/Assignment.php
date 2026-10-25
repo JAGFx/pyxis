@@ -36,7 +36,7 @@ class Assignment implements IntIdentifierInterface
     /**
      * @var Collection<int, Entry>
      */
-    #[ORM\OneToMany(mappedBy: 'assignment', targetEntity: Entry::class, fetch: 'EXTRA_LAZY')]
+    #[ORM\OneToMany(targetEntity: Entry::class, mappedBy: 'assignment', fetch: 'EXTRA_LAZY')]
     private Collection $entries;
 
     #[ORM\ManyToOne(targetEntity: Account::class, inversedBy: 'assignments')]

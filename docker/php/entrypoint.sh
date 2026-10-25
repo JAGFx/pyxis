@@ -11,7 +11,7 @@ console() {
 # Wait for database to be ready (optional, but recommended)
 echo "Waiting for database to be ready..."
 attempt=0
-until output=$(console doctrine:query:sql "SELECT 1" 2>&1); do
+until output=$(console dbal:run-sql "SELECT 1" 2>&1); do
     attempt=$((attempt + 1))
     echo "Database is not ready yet - sleeping (attempt ${attempt})"
 

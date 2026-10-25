@@ -24,6 +24,10 @@ jobs:
 
       - name: Setup PHP and Composer
         uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: ctype, iconv, intl, mbstring, pdo_mysql, zip
+          tools: composer:v2
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -31,6 +35,9 @@ jobs:
           node-version-file: '.nvmrc'
 
       - name: Install Composer Dependencies
+        env:
+          APP_ENV: prod
+          APP_DEBUG: '0'
         run: composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
 
       - name: Install Node.js dependencies

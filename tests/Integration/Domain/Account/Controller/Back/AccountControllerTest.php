@@ -2,7 +2,7 @@
 
 namespace App\Tests\Integration\Domain\Account\Controller\Back;
 
-use App\Tests\Factory\AccountFactory;
+use App\Fixtures\Factory\AccountFactory;
 use App\Tests\Integration\Shared\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

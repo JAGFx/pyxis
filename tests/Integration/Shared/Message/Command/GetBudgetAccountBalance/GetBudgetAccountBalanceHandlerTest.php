@@ -7,11 +7,11 @@ use App\Domain\Budget\Entity\Budget;
 use App\Domain\Entry\Entity\Entry;
 use App\Domain\Entry\Entity\EntryFlagEnum;
 use App\Domain\Entry\Message\Query\GetEntryBalance\GetEntryBalanceQuery;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Command\ApplyBudgetAccountBalance\ApplyBudgetAccountBalanceCommand;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Generator;
@@ -36,12 +36,11 @@ class GetBudgetAccountBalanceHandlerTest extends KernelTestCase
         $budget = BudgetFactory::createOne([
             'name'   => self::BUDGET_BALANCE_NAME,
             'amount' => 100000,
-        ])->_real();
+        ]);
 
         /** @var Account $account */
         $account = AccountFactory::new()
-            ->createOne()
-            ->_real();
+            ->createOne();
 
         EntryFactory::createSequence([
             [
@@ -65,12 +64,11 @@ class GetBudgetAccountBalanceHandlerTest extends KernelTestCase
         $budget = BudgetFactory::createOne([
             'name'   => self::BUDGET_BALANCE_NAME,
             'amount' => 100000,
-        ])->_real();
+        ]);
 
         /** @var Account $account */
         $account = AccountFactory::new()
-            ->createOne()
-            ->_real();
+            ->createOne();
 
         $initialBalance = $this->messageBus->dispatch(new GetEntryBalanceQuery());
 
@@ -102,10 +100,10 @@ class GetBudgetAccountBalanceHandlerTest extends KernelTestCase
         /** @var Budget $budget */
         $budget = BudgetFactory::find([
             'name' => self::BUDGET_BALANCE_NAME,
-        ])->_real();
+        ]);
 
         /** @var Account $account */
-        $account = AccountFactory::first()->_real();
+        $account = AccountFactory::first();
 
         $this->messageBus->dispatch(new ApplyBudgetAccountBalanceCommand(
             budget: $budget,
@@ -145,12 +143,12 @@ class GetBudgetAccountBalanceHandlerTest extends KernelTestCase
         $budget = BudgetFactory::createOne([
             'name'   => self::BUDGET_BALANCE_NAME,
             'amount' => 100000,
-        ])->_real();
+        ]);
 
         /** @var Account $firstAccount */
-        $firstAccount = AccountFactory::createOne()->_real();
+        $firstAccount = AccountFactory::createOne();
         /** @var Account $secondAccount */
-        $secondAccount = AccountFactory::createOne()->_real();
+        $secondAccount = AccountFactory::createOne();
 
         EntryFactory::createSequence([
             [

@@ -11,9 +11,9 @@ use App\Domain\Entry\Entity\EntryTypeEnum;
 use App\Domain\Entry\Message\Query\FindEntries\FindEntriesQuery;
 use App\Domain\Entry\Message\Query\GetEntryBalance\GetEntryBalanceQuery;
 use App\Domain\Entry\Repository\EntryRepository;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 
 class EntryRepositoryTest extends KernelTestCase
@@ -134,7 +134,7 @@ class EntryRepositoryTest extends KernelTestCase
         $this->populateDatabaseBalance();
 
         /** @var Account $account1 */
-        $account1 = AccountFactory::repository()->findOneBy(['name' => self::ACCOUNT_1])->_real();
+        $account1 = AccountFactory::repository()->findOneBy(['name' => self::ACCOUNT_1]);
 
         $query = new GetEntryBalanceQuery(accountId: $account1->getId());
 
@@ -163,7 +163,7 @@ class EntryRepositoryTest extends KernelTestCase
         $this->populateDatabaseBalance();
 
         /** @var Account $nonExistentAccount */
-        $nonExistentAccount = AccountFactory::new()->create(['name' => 'Non Existent'])->_real();
+        $nonExistentAccount = AccountFactory::new()->create(['name' => 'Non Existent']);
 
         $query = new GetEntryBalanceQuery(accountId: $nonExistentAccount->getId());
 

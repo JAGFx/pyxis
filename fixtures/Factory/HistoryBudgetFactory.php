@@ -1,19 +1,22 @@
 <?php
 
-namespace App\Tests\Factory;
+namespace App\Fixtures\Factory;
 
 use App\Domain\Budget\Entity\HistoryBudget;
 use DateTimeImmutable;
-use Zenstruck\Foundry\ModelFactory;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
-final class HistoryBudgetFactory extends ModelFactory
+/**
+ * @extends PersistentObjectFactory<HistoryBudget>
+ */
+final class HistoryBudgetFactory extends PersistentObjectFactory
 {
-    protected static function getClass(): string
+    public static function class(): string
     {
         return HistoryBudget::class;
     }
 
-    protected function getDefaults(): array
+    protected function defaults(): array
     {
         return [
             'date'             => DateTimeImmutable::createFromMutable(self::faker()->dateTime()),

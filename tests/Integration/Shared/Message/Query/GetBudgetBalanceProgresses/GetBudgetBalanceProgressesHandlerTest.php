@@ -3,13 +3,13 @@
 namespace App\Tests\Integration\Shared\Message\Query\GetBudgetBalanceProgresses;
 
 use App\Domain\Budget\ValueObject\BudgetBalanceProgressValueObject;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
+use App\Fixtures\Factory\HistoryBudgetFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Query\GetBudgetBalanceProgresses\GetBudgetBalanceProgressesQuery;
 use App\Shared\Utils\YearRange;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
-use App\Tests\Factory\HistoryBudgetFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 

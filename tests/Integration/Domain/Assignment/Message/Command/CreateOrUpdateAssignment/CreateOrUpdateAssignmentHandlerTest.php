@@ -5,10 +5,10 @@ namespace App\Tests\Integration\Domain\Assignment\Message\Command\CreateOrUpdate
 use App\Domain\Account\Entity\Account;
 use App\Domain\Assignment\Entity\Assignment;
 use App\Domain\Assignment\Message\Command\CreateOrUpdateAssignment\CreateOrUpdateAssignmentCommand;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use Symfony\Component\Messenger\Exception\ExceptionInterface;
 use Symfony\Component\Messenger\Exception\ValidationFailedException;
@@ -34,7 +34,7 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testCreateDoesNotThrowException(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         EntryFactory::new()->create([
             'account' => $account,
@@ -59,10 +59,10 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
         /** @var Assignment $existingAssignment */
         $existingAssignment = AssignmentFactory::new()->create([
             'name' => 'Original Assignment',
-        ])->_real();
+        ]);
 
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         EntryFactory::new()->create([
             'account' => $account,
@@ -83,7 +83,7 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testCreateMustFailWhenOtherAssignmentsAlreadyHoldTheAccountTotal(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         EntryFactory::new()->create(['account' => $account, 'amount' => 100000]);
         AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000]);
 
@@ -102,7 +102,7 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testCreateWithinTheAvailableAmountIsAccepted(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         EntryFactory::new()->create(['account' => $account, 'amount' => 100000]);
         AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000]);
 
@@ -114,10 +114,10 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testUpdateDoesNotCountTheUpdatedAssignmentTwice(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         EntryFactory::new()->create(['account' => $account, 'amount' => 100000]);
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000])->_real();
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000]);
 
         $command = new CreateOrUpdateAssignmentCommand('Raised assignment', 100000, $account);
         $command->setOriginId($assignment->getId());
@@ -132,7 +132,7 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
         /** @var Assignment $assignment */
         $assignment = AssignmentFactory::new()->create([
             'name' => 'Test Assignment for Mapping',
-        ])->_real();
+        ]);
 
         $this->objectMapper->map($assignment, CreateOrUpdateAssignmentCommand::class);
 
@@ -142,12 +142,12 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testEnvelopeWithoutStartingAmountAndWithTargetIsAccepted(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
 
         $this->messageBus->dispatch(new CreateOrUpdateAssignmentCommand('Vacances', 0, $account, 200000));
 
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::repository()->findOneBy(['name' => 'Vacances'])->_real();
+        $assignment = AssignmentFactory::repository()->findOneBy(['name' => 'Vacances']);
         self::assertSame(0, $assignment->getBalance());
         self::assertSame(200000, $assignment->getTarget());
     }
@@ -155,12 +155,11 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testUpdatingTheStartingAmountTakesLinkedEntriesIntoAccount(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         EntryFactory::new()->create(['account' => $account, 'amount' => 100000]);
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000])->_real();
-        $linked     = EntryFactory::new()->create(['account' => $account, 'amount' => -30000, 'assignment' => $assignment])->_real();
-        $assignment->getEntries()->add($linked);
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 80000]);
+        EntryFactory::new()->create(['account' => $account, 'amount' => -30000, 'assignment' => $assignment]);
 
         // Account total 700, linked entries -300: a starting amount of 1000 gives a balance of 700, the maximum
         $command = new CreateOrUpdateAssignmentCommand('Raised', 100000, $account);
@@ -182,14 +181,13 @@ class CreateOrUpdateAssignmentHandlerTest extends KernelTestCase
     public function testAccountCannotChangeWhenEntriesAreLinked(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create()->_real();
+        $account = AccountFactory::new()->create();
         /** @var Account $otherAccount */
-        $otherAccount = AccountFactory::new()->create()->_real();
+        $otherAccount = AccountFactory::new()->create();
         EntryFactory::new()->create(['account' => $otherAccount, 'amount' => 500000]);
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 10000])->_real();
-        $linked     = EntryFactory::new()->create(['account' => $account, 'amount' => -5000, 'assignment' => $assignment])->_real();
-        $assignment->getEntries()->add($linked);
+        $assignment = AssignmentFactory::new()->create(['account' => $account, 'amount' => 10000]);
+        EntryFactory::new()->create(['account' => $account, 'amount' => -5000, 'assignment' => $assignment]);
 
         $command = new CreateOrUpdateAssignmentCommand('Moved', 10000, $otherAccount);
         $command->setOriginId($assignment->getId());

@@ -52,7 +52,7 @@ WORKDIR /var/www/symfony
 FROM base AS prod
 
 ENV FRANKENPHP_CONFIG="worker ./public/index.php"
-ENV APP_RUNTIME="Runtime\\FrankenPhpSymfony\\Runtime"
+ENV APP_RUNTIME="Symfony\\Component\\Runtime\\SymfonyRuntime"
 
 ARG USER=symfony
 
@@ -73,8 +73,7 @@ COPY --chown=${USER}:${USER} docker/php/entrypoint.sh /usr/local/bin/entrypoint.
 RUN chmod +x /usr/local/bin/entrypoint.sh \
     && chmod -R 755 /var/www/symfony/var/ \
     && chown -R ${USER}:${USER} /var/www/symfony/var/ \
-    && rm -rf /var/www/symfony/var/cache/dev \
-    && rm -rf /var/www/symfony/var/cache/test \
+    && rm -rf /var/www/symfony/var/cache/* \
     && rm -rf /var/www/symfony/var/log/* \
     && mkdir -p /var/www/symfony/var/log
 

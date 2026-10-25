@@ -3,13 +3,13 @@
 namespace App\Tests\Integration\Shared\Message\Command\GetAmountBalance;
 
 use App\Domain\Account\Entity\Account;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Infrastructure\Cqs\Bus\MessageBus;
 use App\Shared\Message\Query\GetAmountBalance\GetAmountBalanceQuery;
 use App\Shared\ValueObject\AmountBalance;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -44,7 +44,7 @@ class GetAmountBalanceHandlerTest extends KernelTestCase
     public function testGetAmountBalanceWithUnknownAccountMustFail(): void
     {
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => self::ACCOUNT_1])->_real();
+        $account = AccountFactory::new()->create(['name' => self::ACCOUNT_1]);
         EntryFactory::new()->create(['account' => $account, 'amount' => 10000]);
 
         $this->expectException(NotFoundHttpException::class);
@@ -119,7 +119,7 @@ class GetAmountBalanceHandlerTest extends KernelTestCase
     public function testGetAmountBalanceForSpecificAccount(): void
     {
         /** @var Account $account1 */
-        $account1 = AccountFactory::new()->create(['name' => self::ACCOUNT_1])->_real();
+        $account1 = AccountFactory::new()->create(['name' => self::ACCOUNT_1]);
         $account2 = AccountFactory::new()->create(['name' => self::ACCOUNT_2]);
         $budget   = BudgetFactory::new()->create(['name' => 'Test Budget', 'amount' => 80000]);
 
@@ -279,9 +279,9 @@ class GetAmountBalanceHandlerTest extends KernelTestCase
     public function testGetAmountBalanceWithMultipleSpecificAccounts(): void
     {
         /** @var Account $account1 */
-        $account1 = AccountFactory::new()->create(['name' => self::ACCOUNT_1])->_real();
+        $account1 = AccountFactory::new()->create(['name' => self::ACCOUNT_1]);
         /** @var Account $account2 */
-        $account2 = AccountFactory::new()->create(['name' => self::ACCOUNT_2])->_real();
+        $account2 = AccountFactory::new()->create(['name' => self::ACCOUNT_2]);
         // Create a third account that won't be queried
         AccountFactory::new()->create(['name' => 'Ignored Account']);
 

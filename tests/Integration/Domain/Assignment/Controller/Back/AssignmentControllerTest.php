@@ -4,9 +4,9 @@ namespace App\Tests\Integration\Domain\Assignment\Controller\Back;
 
 use App\Domain\Account\Entity\Account;
 use App\Domain\Assignment\Entity\Assignment;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\AssignmentFactory;
-use App\Tests\Factory\EntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\AssignmentFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Tests\Integration\Shared\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
@@ -17,14 +17,14 @@ class AssignmentControllerTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Account $account */
-        $account = AccountFactory::new()->create(['name' => 'Livret A'])->_real();
+        $account = AccountFactory::new()->create(['name' => 'Livret A']);
         /** @var Assignment $assignment */
         $assignment = AssignmentFactory::new()->create([
             'name'    => 'Vacances',
             'account' => $account,
             'amount'  => 0,
             'target'  => 200000,
-        ])->_real();
+        ]);
         EntryFactory::new()->create(['account' => $account, 'amount' => 30000, 'assignment' => $assignment]);
 
         $crawler = $client->request(Request::METHOD_GET, '/assignments');
@@ -41,9 +41,9 @@ class AssignmentControllerTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Assignment $reached */
-        $reached = AssignmentFactory::new()->create(['amount' => 200000, 'target' => 200000])->_real();
+        $reached = AssignmentFactory::new()->create(['amount' => 200000, 'target' => 200000]);
         /** @var Assignment $exceeded */
-        $exceeded = AssignmentFactory::new()->create(['amount' => 250000, 'target' => 200000])->_real();
+        $exceeded = AssignmentFactory::new()->create(['amount' => 250000, 'target' => 200000]);
 
         $crawler = $client->request(Request::METHOD_GET, '/assignments');
 
@@ -60,7 +60,7 @@ class AssignmentControllerTest extends WebTestCase
         $client = static::createClient();
 
         /** @var Assignment $assignment */
-        $assignment = AssignmentFactory::new()->create(['name' => 'Sans objectif', 'amount' => 160000, 'target' => null])->_real();
+        $assignment = AssignmentFactory::new()->create(['name' => 'Sans objectif', 'amount' => 160000, 'target' => null]);
 
         $crawler = $client->request(Request::METHOD_GET, '/assignments');
 

@@ -23,7 +23,7 @@ db\:test: start
 	@bin/php bin/console d:d:d -f --if-exists --env=test
 	@bin/php bin/console d:d:c --env=test
 	@bin/php bin/console d:m:m -n --env=test
-	@bin/php bin/console h:f:l -n --purge-with-truncate --env=test
+	@bin/php bin/console doctrine:fixtures:load -n --env=test
 
 install: start db
 	@sleep 1s
@@ -31,7 +31,7 @@ install: start db
 	@npm i
 
 fixture: db
-	@bin/php bin/console h:f:l -n --purge-with-truncate
+	@bin/php bin/console doctrine:fixtures:load -n
 
 init: build
 	@echo "APP_ENV=dev" > .env.local

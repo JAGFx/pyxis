@@ -4,9 +4,9 @@ namespace App\Tests\Integration\Domain\Budget\Entity;
 
 use App\Domain\Account\Entity\Account;
 use App\Domain\Budget\Entity\Budget;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\BudgetFactory;
-use App\Tests\Factory\EntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\BudgetFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
@@ -24,9 +24,9 @@ class BudgetTest extends KernelTestCase
     public function testEntriesCreatedAtTheSameSecondAreAllHydrated(): void
     {
         /** @var Budget $budget */
-        $budget = BudgetFactory::createOne(['amount' => 120000])->_real();
+        $budget = BudgetFactory::createOne(['amount' => 120000]);
         /** @var Account $account */
-        $account   = AccountFactory::createOne()->_real();
+        $account   = AccountFactory::createOne();
         $createdAt = new DateTimeImmutable('-1 year')->setTime(14, 0);
 
         EntryFactory::createSequence([
@@ -48,11 +48,11 @@ class BudgetTest extends KernelTestCase
     public function testOppositeCashFlowsOnDifferentAccountsMustBeBalanced(): void
     {
         /** @var Budget $budget */
-        $budget = BudgetFactory::createOne(['amount' => 120000])->_real();
+        $budget = BudgetFactory::createOne(['amount' => 120000]);
         /** @var Account $firstAccount */
-        $firstAccount = AccountFactory::createOne()->_real();
+        $firstAccount = AccountFactory::createOne();
         /** @var Account $secondAccount */
-        $secondAccount = AccountFactory::createOne()->_real();
+        $secondAccount = AccountFactory::createOne();
 
         EntryFactory::createSequence([
             ['createdAt' => new DateTimeImmutable('-1 year'), 'amount' => 5000, 'budget' => $budget, 'account' => $firstAccount],
@@ -67,9 +67,9 @@ class BudgetTest extends KernelTestCase
     public function testBalancedAccountsHaveNoCashFlowToBalance(): void
     {
         /** @var Budget $budget */
-        $budget = BudgetFactory::createOne(['amount' => 120000])->_real();
+        $budget = BudgetFactory::createOne(['amount' => 120000]);
         /** @var Account $account */
-        $account = AccountFactory::createOne()->_real();
+        $account = AccountFactory::createOne();
 
         EntryFactory::createSequence([
             ['createdAt' => new DateTimeImmutable('-1 year'), 'amount' => 10, 'budget' => $budget, 'account' => $account],

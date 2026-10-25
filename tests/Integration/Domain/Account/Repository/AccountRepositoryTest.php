@@ -6,8 +6,8 @@ namespace App\Tests\Integration\Domain\Account\Repository;
 
 use App\Domain\Account\Message\Query\FindAccounts\FindAccountsQuery;
 use App\Domain\Account\Repository\AccountRepository;
-use App\Tests\Factory\AccountFactory;
-use App\Tests\Factory\EntryFactory;
+use App\Fixtures\Factory\AccountFactory;
+use App\Fixtures\Factory\EntryFactory;
 use App\Tests\Integration\Shared\KernelTestCase;
 
 class AccountRepositoryTest extends KernelTestCase
